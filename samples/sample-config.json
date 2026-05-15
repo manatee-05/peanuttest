@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "kind": "peanuttest.config.locked",
+  "protection": {
+    "algorithm": "PBKDF2-SHA256+A256GCM",
+    "iterations": 210000,
+    "salt": "Qn7L76hbmgArcvxLb4yI7w==",
+    "iv": "NC+FOsrfpqq30CWC"
+  },
+  "payload": "ib3I5j1DH81imJcJqAf4KXcI6Mx6F6f9MRkqFVMBNxquAjo4VUjiypvqe09jhaI0JNNTxnIBx+Fw5BtRl8EBo9uEau3HeN2wpKoNGBOxBph2g+R4ljFN+5oX+d/kYWXXRa+tVFBUTixrfifzVnrIT8ibodVHNum+BBRtTRxoUjoHEdse54I5twe+zhJz3HpjTpMQ6JfAoVFj5chGcp5BFEzEMO8BSEHEeKADVDfTRb0lAuVr3uqdmuL2gugsTxXLfLTovDQgQURNB4psrTbZAZTYwnvV0tkMoVpDVxcBgwuAcxIWZwC1K/VokZ0JSz1ys+chm6yNq5vy6V3Q6YjYx+YxYNxE3/c/46Lrl6E28ahW2g50UE/Q9VtfyIEEyjZKhoy7IA=="
+}

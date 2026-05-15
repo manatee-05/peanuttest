@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PeanutTest</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PeanutTest</p>
+          <h1>Test Session Security</h1>
+        </div>
+        <div class="status-pill" id="extensionStatus">Ready</div>
+      </header>
+
+      <nav class="mode-tabs" aria-label="Mode">
+        <button class="mode-tab active" type="button" data-mode="student">Student</button>
+        <button class="mode-tab" type="button" data-mode="history">History</button>
+        <button class="mode-tab" type="button" data-mode="proctor">Proctor</button>
+      </nav>
+
+      <section id="studentPanel" class="panel">
+        <div class="section-head">
+          <h2>Start a Test</h2>
+          <p>Load the proctor config, identify the student, and launch the controlled test window.</p>
+        </div>
+
+        <div class="grid two">
+          <label class="field">
+            <span>Student name</span>
+            <input id="studentName" type="text" autocomplete="name" placeholder="Jane Student">
+          </label>
+          <label class="field">
+            <span>Config unlock code</span>
+            <input id="studentUnlockCode" type="password" autocomplete="off" placeholder="Provided by proctor">
+          </label>
+        </div>
+        <div class="grid two">
+          <label class="field">
+            <span>Protected config JSON</span>
+            <input id="studentConfigFile" type="file" accept="application/json,.json">
+          </label>
+        </div>
+
+        <div class="preview" id="studentConfigPreview">
+          <p class="muted">No config loaded yet.</p>
+        </div>
+
+        <label class="check-field consent-field">
+          <input id="environmentConsent" type="checkbox">
+          <span>I understand this test records Chrome tab/window focus and device/browser environment signals while the session is active.</span>
+        </label>
+
+        <div class="actions">
+          <button id="downloadLastResultButton" type="button" disabled>Download Latest Result</button>
+          <button id="startSessionButton" class="primary" type="button" disabled>Start Test</button>
+        </div>
+      </section>
+
+      <section id="historyPanel" class="panel hidden">
+        <div class="section-head">
+          <h2>Test History</h2>
+          <p>Download reports from tests that have already closed on this device.</p>
+        </div>
+
+        <div class="actions top-actions">
+          <button id="refreshHistoryButton" type="button">Refresh History</button>
+          <button id="clearHistoryButton" class="danger" type="button" disabled>Clear History</button>
+        </div>
+
+        <div class="history-list" id="resultHistoryList">
+          <p class="muted">No completed tests recorded yet.</p>
+        </div>
+      </section>
+
+      <section id="proctorPanel" class="panel hidden">
+        <div class="section-head">
+          <h2>Proctor Tools</h2>
+          <p>Create test configs and review returned session result files.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Create Config</h3>
+          <div class="grid two">
+            <label class="field">
+              <span>Test name</span>
+              <input id="testName" type="text" placeholder="Midterm Exam">
+            </label>
+            <label class="field">
+              <span>Test URL</span>
+              <input id="testUrl" type="url" placeholder="https://example.edu/exam">
+            </label>
+          </div>
+          <div class="grid two">
+            <label class="check-field">
+              <input id="closeOtherTabs" type="checkbox" checked>
+              <span>Close other tabs during the session</span>
+            </label>
+            <label class="check-field">
+              <input id="endOnPointerLeave" type="checkbox" checked>
+              <span>End the test if the pointer leaves the runner window</span>
+            </label>
+          </div>
+          <div class="grid two">
+            <label class="check-field">
+              <input id="enforceFullscreen" type="checkbox" checked>
+              <span>Launch the test site in a fullscreen popup window</span>
+            </label>
+          </div>
+          <label class="field">
+            <span>Time limit in minutes</span>
+            <input id="maxDurationMinutes" type="number" min="0" max="1440" step="1" placeholder="0 for no limit">
+          </label>
+          <label class="field">
+            <span>Allowed origins beyond the test URL origin</span>
+            <textarea id="allowedOrigins" rows="3" placeholder="https://cdn.example.edu&#10;https://login.example.edu"></textarea>
+          </label>
+          <label class="field">
+            <span>Config unlock code</span>
+            <input id="configUnlockCode" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+          </label>
+          <div class="actions">
+            <button id="downloadConfigButton" class="primary" type="button">Download Protected Config JSON</button>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h3>Review Session Result</h3>
+          <label class="field">
+            <span>Session result JSON</span>
+            <input id="resultFile" type="file" accept="application/json,.json">
+          </label>
+          <div class="review" id="resultReview">
+            <p class="muted">No session result loaded yet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

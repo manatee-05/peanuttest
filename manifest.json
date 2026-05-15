@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "PeanutTest",
+  "version": "0.1.0",
+  "description": "Browser-extension test session monitor for proctor-authored assessment configs.",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Open PeanutTest"
+  },
+  "background": {
+    "service_worker": "src/service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "alarms",
+    "cookies",
+    "scripting",
+    "storage",
+    "system.cpu",
+    "system.display",
+    "system.memory",
+    "tabs",
+    "windows"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'self'"
+  }
+}
